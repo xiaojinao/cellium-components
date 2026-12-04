@@ -1,0 +1,27 @@
+{
+  "slug": "jlc-eda",
+  "name": "嘉立创 EDA",
+  "summary": "把嘉立创 EDA 专业版（lceda-pro）的自动化能力接进 Agent：查连接、开会话、执行扩展 API 脚本、跑 DRC、导 BOM / 网表 / 截图，18 个命令覆盖从工程创建到生产文件导出的完整链路。",
+  "category": "automation",
+  "tags": [
+    "嘉立创",
+    "EDA",
+    "PCB",
+    "电路设计",
+    "easyeda",
+    "lceda"
+  ],
+  "author": "呆猫八条",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-04",
+      "download": "https://github.com/xiaojinaoHJM/cellium-jlc-eda/releases/download/v1.0.0/jlc_eda-1.0.0.zip",
+      "changelog": "首个公开版本，18 个命令：status / open / sessions / close / invoke / api / format / project / export / versions / install / netlist / drc / bom / shot / labels / reload_doc / help。 组件本身不操作 PCB 文件，是 lceda-pro CLI 的封装——连接本机正在运行的嘉立创 EDA 专业版编辑器，再通过 JS 扩展 API 干活。不携带任何凭据，不需要 API Key。"
+    }
+  ],
+  "repo": "https://github.com/xiaojinaoHJM/cellium-jlc-eda",
+  "license": "MIT",
+  "cover": "https://raw.githubusercontent.com/xiaojinaoHJM/cellium-jlc-eda/main/icon.png",
+  "submitted_by": "xiaojinaoHJM"
+}
