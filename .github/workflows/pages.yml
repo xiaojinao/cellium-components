@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,3 +33,19 @@ jobs:
           path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 失败后等待
+        if: steps.deployment.outcome != 'success'
+        run: sleep 20
+
+      - id: deployment-retry
+        if: steps.deployment.outcome != 'success'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 重试仍失败
+        if: steps.deployment.outcome != 'success' && steps.deployment-retry.outcome != 'success'
+        run: |
+          echo "::error::Pages 部署连续失败两次。先看 https://www.githubstatus.com，再到 Actions 里重跑；长期反复失败请检查 Settings → Pages 的来源与 github-pages 环境规则。"
+          exit 1
